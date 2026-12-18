@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Task Manager</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>Task Manager</h1>
+
+        <button id="logout-btn" hidden>
+            Logout
+        </button>
+    </header>
+
+    <main class="container">
+
+        <p id="status" role="status"></p>
+        <p id="error-message" role="alert" hidden></p>
+
+        <!-- Authentication -->
+
+        <section id="auth-section"
+                 aria-labelledby="auth-title">
+
+            <h2 id="auth-title">Your Account</h2>
+
+            <div class="auth-grid">
+
+                <form id="login-form" class="card" method="post">
+
+                    <h3>Login</h3>
+
+                    <label for="login-username">Username</label>
+                    <input type="text"
+                           id="login-username"
+                           autocomplete="username"
+                           required>
+
+                    <label for="login-password">Password</label>
+                    <input type="password"
+                           id="login-password"
+                           autocomplete="current-password"
+                           required>
+
+                    <button type="submit">Login</button>
+
+                </form>
+
+                <form id="register-form" class="card" method="post">
+
+                    <h3>Register</h3>
+
+                    <label for="register-username">Username</label>
+                    <input type="text"
+                           id="register-username"
+                           minlength="3"
+                           maxlength="50"
+                           autocomplete="username"
+                           required>
+
+                    <label for="register-password">Password</label>
+                    <input type="password"
+                           id="register-password"
+                           minlength="15"
+                           maxlength="128"
+                           autocomplete="new-password"
+                           required>
+
+                    <button type="submit">Register</button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- Task Dashboard -->
+
+        <section id="dashboard"
+                 aria-labelledby="dashboard-title"
+                 hidden>
+
+            <h2 id="dashboard-title">My Tasks</h2>
+
+            <p id="welcome-user"></p>
+
+            <form id="task-form" class="card" method="post">
+
+                <label for="task-title">New Task</label>
+
+                <input type="text"
+                       id="task-title"
+                       maxlength="100"
+                       placeholder="Enter your task..."
+                       required>
+
+                <button type="submit">Add Task</button>
+
+            </form>
+
+            <ul id="task-list"></ul>
+
+            <nav class="pagination" aria-label="Task pages">
+
+                <button id="prev-page">Previous</button>
+
+                <span id="page-info"></span>
+
+                <button id="next-page">Next</button>
+
+            </nav>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>
